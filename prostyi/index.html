@@ -176,6 +176,7 @@ p { margin: 0; }
 }
 .promo .big { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--gold); line-height: 1; }
 .code {
+  cursor: pointer;
   font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .12em;
   background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
   user-select: all; -webkit-user-select: all;
@@ -232,16 +233,16 @@ var DISCOUNT = "−10%";
 /* П'ять подів по шкалі від найкомпактнішого до найпотужнішого.
    Кожна відповідь дає 0 (а), 1 (б) або 2 (в) бали, разом 0–14. */
 var PODS = [
-  { max: 4, name: "Vaporesso XROS 6 Mini", type: "Кишеньковий мінімаліст",
+  { max: 3, name: "Vaporesso XROS 6 Mini", type: "Кишеньковий мінімаліст",
     text: "Маленький і легкий под без кнопок: затягнувся, і він працює. Тягу підлаштовуєш обдувом, від тугої, як у сигарети, до трохи вільнішої. Батареї 1600 мАг вистачає на день, а в кишені його майже не відчуваєш.",
     specs: [["Тяга", "Туга або середня"], ["Картридж", "3 мл, 0.6 Ом"], ["Батарея", "1600 мАг"], ["Міцність", "Середня або висока"]] },
-  { max: 6, name: "Vaporesso XROS 5 Mini", type: "Перевірена класика",
+  { max: 5, name: "Vaporesso XROS 5 Mini", type: "Перевірена класика",
     text: "Простий і надійний под на щодень: без кнопок і налаштувань, просто затягуєшся. Сіточка 0.6 Ом дає рівний яскравий смак, пару в міру, а батареї 1500 мАг вистачає на весь день.",
     specs: [["Тяга", "Туга або середня"], ["Картридж", "3 мл, 0.6 Ом"], ["Батарея", "1500 мАг"], ["Міцність", "Середня або висока"]] },
-  { max: 7, name: "Vaporesso XROS 6", type: "Золота середина",
+  { max: 8, name: "Vaporesso XROS 6", type: "Золота середина",
     text: "Под на кожен день, який легко підлаштувати під себе: потужність від 5 до 30 Вт, регулятор тугості й екран із зарядом і ватами. Працює від затяжки або від кнопки. Смак яскравий, пару рівно стільки, скільки треба.",
     specs: [["Тяга", "Туга або середня"], ["Картридж", "3 мл, 0.4 або 0.6 Ом"], ["Батарея", "1800 мАг"], ["Міцність", "Середня"]] },
-  { max: 9, name: "Lost Vape Ursa Nano Pro", type: "Компактний профі",
+  { max: 10, name: "Lost Vape Ursa Nano Pro", type: "Компактний профі",
     text: "Маленький под з екраном, де видно заряд і вати. Потужність крутиш від 9 до 25 Вт, а обдув від тугої тяги до вільної, тому легко підібрати і смак, і кількість пару. Для тих, хто любить налаштувати под під себе, але хоче, щоб він влазив у кишеню.",
     specs: [["Тяга", "Від тугої до вільної"], ["Картридж", "2.5 мл, 0.6 або 0.8 Ом"], ["Батарея", "900 мАг"], ["Міцність", "Середня"]] },
   { max: 14, name: "Vaporesso XROS Pro 2", type: "Хмарний король",
@@ -362,7 +363,15 @@ function result() {
     '<p class="result-tag">Твоя подсистема</p>' +
     '<h1 class="result-title"><em>' + esc(t.name) + '</em></h1>' +
     '<p class="muted">Твій тип: <b style="color:var(--text)">' + esc(t.type) + '</b></p>' +
-    '<h2>Чому саме вона</h2>' +
+    '<div class="promo">' +
+      '<p class="muted">Твоя знижка за квіз</p>' +
+      '<div class="big">' + DISCOUNT + '</div>' +
+      '<div class="code" id="code" role="button" tabindex="0" title="Натисни, щоб скопіювати">' + PROMO + '</div>' +
+      '<p class="copied" id="copied" aria-live="polite">Натисни на код, щоб скопіювати</p>' +
+      '<a class="btn btn-gold" id="tobot" href="' + SHOP_BOT + '" target="_blank" rel="noopener">Забрати ' + DISCOUNT + ' у магазині</a>' +
+      '<p class="muted">Код скопіюється сам. Встав його при оформленні в боті</p>' +
+    '</div>' +
+    '<h2>Чому саме ' + esc(t.name) + '</h2>' +
     '<p>' + esc(t.text) + '</p>' +
     '<div class="specs">' + t.specs.map(function (sp) {
       return '<div class="spec"><span>' + esc(sp[0]) + '</span><b>' + esc(sp[1]) + '</b></div>';
@@ -370,26 +379,20 @@ function result() {
     '<div class="match"><div class="progress-top"><b>Компакт</b><b>Потужність</b></div>' +
       '<div class="bar"><i style="width:' + Math.max(6, Math.round((r.total / maxScore) * 100)) + '%"></i></div>' +
       '<p class="muted">Шкала показує, до чого ти ближчий: до компактного пода чи до потужного</p></div>' +
-    '<div class="promo">' +
-      '<p class="muted">Дякуємо, що пройшов квіз! Твоя знижка</p>' +
-      '<div class="big">' + DISCOUNT + '</div>' +
-      '<p>на будь-яку покупку в нашому магазині</p>' +
-      '<div class="code" id="code">' + PROMO + '</div>' +
-      '<button class="btn btn-gold" id="copy" type="button">Скопіювати промокод</button>' +
-      '<p class="copied" id="copied" aria-live="polite"></p>' +
-      '<p class="muted">Введи його при оформленні замовлення в боті</p>' +
-    '</div>' +
     '<div class="row">' +
-      '<a class="btn btn-gold" href="' + SHOP_BOT + '" target="_blank" rel="noopener">Забрати знижку в магазині</a>' +
-      '<a class="btn btn-ghost" href="' + CHANNEL + '" target="_blank" rel="noopener">Наш тг-канал: розіграші й новинки</a>' +
+      '<a class="btn btn-gold" id="tobot2" href="' + SHOP_BOT + '" target="_blank" rel="noopener">Замовити ' + esc(t.name) + '</a>' +
+      '<button class="btn btn-ghost" id="share" type="button">Скинути квіз другу</button>' +
+      '<a class="btn btn-ghost" id="tochannel" href="' + CHANNEL + '" target="_blank" rel="noopener">Наш тг-канал: розіграші й новинки</a>' +
       '<button class="btn btn-ghost" id="again" type="button">Пройти ще раз</button>' +
     '</div>' +
     '<p class="foot">Питання по подах: <a href="' + MANAGER + '" target="_blank" rel="noopener">@manager_king_smook_pod</a></p>';
   render(html);
 
-  document.getElementById("copy").addEventListener("click", function () {
-    track("click-copy-promo", "Простий квіз: скопіював промокод");
-    var msg = document.getElementById("copied");
+  var msg = document.getElementById("copied");
+  var copiedOnce = false;
+  function copyCode(how) {
+    if (!copiedOnce) track("click-copy-promo", "Простий квіз: скопіював промокод");
+    copiedOnce = true;
     function fallback() {
       var el = document.getElementById("code");
       var range = document.createRange(); range.selectNodeContents(el);
@@ -398,13 +401,37 @@ function result() {
     }
     try {
       navigator.clipboard.writeText(PROMO).then(function () {
-        msg.textContent = "Скопійовано ✓";
-      }, fallback);
-    } catch (e) { fallback(); }
+        msg.textContent = "Скопійовано ✓ " + PROMO;
+      }, how === "bot" ? function () {} : fallback);
+    } catch (e) { if (how !== "bot") fallback(); }
+  }
+  var code = document.getElementById("code");
+  code.addEventListener("click", function () { copyCode("tap"); });
+  code.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyCode("tap"); } });
+  document.getElementById("tobot").addEventListener("click", function () {
+    copyCode("bot");
+    track("click-bot", "Простий квіз: перехід у бот");
+  });
+  document.getElementById("tobot2").addEventListener("click", function () {
+    copyCode("bot");
+    track("click-bot", "Простий квіз: перехід у бот");
+    track("click-bot-pod", "Простий квіз: замовити свій под");
+  });
+  document.getElementById("share").addEventListener("click", function () {
+    track("click-share", "Простий квіз: поділився");
+    var url = location.origin + location.pathname;
+    var text = "Пройди квіз: яка подсистема тобі підходить? Мені випав " + t.name;
+    var btn = this;
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: url }).catch(function () {});
+    } else {
+      try {
+        navigator.clipboard.writeText(text + " " + url).then(function () { btn.textContent = "Посилання скопійовано ✓"; });
+      } catch (e) {}
+    }
   });
   document.getElementById("again").addEventListener("click", intro);
-  app.querySelector('a[href="' + SHOP_BOT + '"]').addEventListener("click", function () { track("click-bot", "Простий квіз: перехід у бот"); });
-  app.querySelector('a[href="' + CHANNEL + '"]').addEventListener("click", function () { track("click-channel", "Простий квіз: перехід у канал"); });
+  document.getElementById("tochannel").addEventListener("click", function () { track("click-channel", "Простий квіз: перехід у канал"); });
   app.querySelector('.foot a').addEventListener("click", function () { track("click-manager", "Простий квіз: менеджер"); });
 }
 
