@@ -188,7 +188,21 @@ p { margin: 0; }
 .kit-row b, .kit-row s { white-space: nowrap; }
 .kit-sum { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 700; }
 .kit-sum + .kit-sum { border-top: 0; padding-top: 0; }
-.kit-row .gold { color: var(--gold); font-size: 18px; }
+.pod-photo { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1; background: #000; box-shadow: 0 0 40px rgba(255,200,58,.18); }
+.pod-photo img, .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.combo { position: relative; border-radius: 16px; padding: 12px; background: #0e0b08; display: flex; flex-direction: column; gap: 10px; }
+.combo-bad { border: 1.5px solid #ff3b3b; box-shadow: 0 0 24px rgba(255,59,59,.45), inset 0 0 18px rgba(255,59,59,.15); }
+.combo-good { border: 1.5px solid #2ee66b; box-shadow: 0 0 28px rgba(46,230,107,.5), inset 0 0 18px rgba(46,230,107,.15); }
+.tiles { display: flex; align-items: center; gap: 4px; }
+.tile { flex: 1; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #000; }
+.plus { color: var(--gold-soft); font-weight: 800; }
+.combo-bad .tiles { filter: saturate(.6) brightness(.8); }
+.cross { position: absolute; left: 12px; right: 12px; top: 12px; width: calc(100% - 24px); height: calc(100% - 60px); pointer-events: none; }
+.cross path { stroke: #ff3b3b; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; fill: none; filter: drop-shadow(0 0 4px rgba(255,59,59,.8)); }
+.combo-price { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
+.combo-price span { font-size: 13px; color: var(--gold-soft); }
+.combo-bad s { color: #ff6b6b; font-size: 20px; text-decoration-thickness: 2px; }
+.combo-good b { color: #2ee66b; font-size: 24px; font-family: var(--font-display); }
 .copied { font-size: 13px; color: var(--gold); min-height: 20px; }
 .row { display: flex; flex-direction: column; gap: 10px; }
 .row .hint { font-size: 13px; color: var(--gold-soft); text-align: center; margin-top: 4px; }
@@ -237,25 +251,27 @@ var CHANNEL = "https://t.me/+bJxzKODc8NJiYjEy";
 var MANAGER = "https://t.me/manager_king_smook_pod";
 var PROMO = "TIKTOK10";
 var DISCOUNT = "−10%";
-var LIQUID = ["Рідина Chaser, 30 мл", 349];
+var LIQUID = ["Рідина Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"];
+var IMG = "https://crm.tgmall.io/static/";
+function pic(id, alt) { return '<img src="' + IMG + id + '.webp" alt="' + esc(alt) + '" loading="lazy">'; }
 function off(n) { return Math.round(n * 0.9); }
 
 /* П'ять подів по шкалі від найкомпактнішого до найпотужнішого.
    Кожна відповідь дає 0 (а), 1 (б) або 2 (в) бали, разом 0–14. */
 var PODS = [
-  { max: 3, name: "Vaporesso XROS 6 Mini", price: 949, cart: ["Картридж Vaporesso XROS", 140], type: "Кишеньковий мінімаліст",
+  { max: 3, name: "Vaporesso XROS 6 Mini", price: 949, img: "VSeEx2gOKs", cart: ["Картридж Vaporesso XROS", 150, "ZLGTA10c7R"], type: "Кишеньковий мінімаліст",
     text: "Маленький і легкий под без кнопок: затягнувся, і він працює. Тягу підлаштовуєш обдувом, від тугої, як у сигарети, до трохи вільнішої. Батареї 1600 мАг вистачає на день, а в кишені його майже не відчуваєш.",
     specs: [["Тяга", "Туга або середня"], ["Картридж", "3 мл, 0.6 Ом"], ["Батарея", "1600 мАг"], ["Міцність", "Середня або висока"]] },
-  { max: 5, name: "Vaporesso XROS 5 Mini", price: 899, cart: ["Картридж Vaporesso XROS", 140], type: "Перевірена класика",
+  { max: 5, name: "Vaporesso XROS 5 Mini", price: 850, img: "qOMM6xgvzh", cart: ["Картридж Vaporesso XROS", 150, "ZLGTA10c7R"], type: "Перевірена класика",
     text: "Простий і надійний под на щодень: без кнопок і налаштувань, просто затягуєшся. Сіточка 0.6 Ом дає рівний яскравий смак, пару в міру, а батареї 1500 мАг вистачає на весь день.",
     specs: [["Тяга", "Туга або середня"], ["Картридж", "3 мл, 0.6 Ом"], ["Батарея", "1500 мАг"], ["Міцність", "Середня або висока"]] },
-  { max: 8, name: "Vaporesso XROS 6", price: 1299, cart: ["Картридж Vaporesso XROS", 140], type: "Золота середина",
+  { max: 8, name: "Vaporesso XROS 6", price: 1299, img: "Gt1v8ebnaS", cart: ["Картридж Vaporesso XROS", 150, "ZLGTA10c7R"], type: "Золота середина",
     text: "Под на кожен день, який легко підлаштувати під себе: потужність від 5 до 30 Вт, регулятор тугості й екран із зарядом і ватами. Працює від затяжки або від кнопки. Смак яскравий, пару рівно стільки, скільки треба.",
     specs: [["Тяга", "Туга або середня"], ["Картридж", "3 мл, 0.4 або 0.6 Ом"], ["Батарея", "1800 мАг"], ["Міцність", "Середня"]] },
-  { max: 10, name: "Lost Vape Ursa Nano Pro", price: 749, cart: ["Картридж Lost Vape Ursa V2", 115], type: "Компактний профі",
+  { max: 10, name: "Lost Vape Ursa Nano Pro", price: 749, img: "WFS4lglSHo", cart: ["Картридж Lost Vape Ursa V2", 115, "LkTlxKj9Jg"], type: "Компактний профі",
     text: "Маленький под з екраном, де видно заряд і вати. Потужність крутиш від 9 до 25 Вт, а обдув від тугої тяги до вільної, тому легко підібрати і смак, і кількість пару. Для тих, хто любить налаштувати под під себе, але хоче, щоб він влазив у кишеню.",
     specs: [["Тяга", "Від тугої до вільної"], ["Картридж", "2.5 мл, 0.6 або 0.8 Ом"], ["Батарея", "900 мАг"], ["Міцність", "Середня"]] },
-  { max: 14, name: "Vaporesso XROS Pro 2", price: 1399, cart: ["Картридж Vaporesso XROS", 140], type: "Хмарний король",
+  { max: 14, name: "Vaporesso XROS Pro 2", price: 1399, img: "DYNElKuzVd", cart: ["Картридж Vaporesso XROS", 150, "ZLGTA10c7R"], type: "Хмарний король",
     text: "Под для тих, хто парить багато: найбільша батарея в нашій лінійці, 2000 мАг, до 30 Вт і кольоровий екран. Можна парити туго або вільно, на повні груди, з густим паром і насиченим смаком. Через те що пару більше, рідину краще брати трохи слабшу.",
     specs: [["Тяга", "Вільна або туга"], ["Картридж", "2 або 3 мл, 0.4–1.2 Ом"], ["Батарея", "2000 мАг"], ["Міцність", "Нижча, ніж зазвичай"]] }
 ];
@@ -363,14 +379,18 @@ function score() {
 }
 
 function bundle(t) {
-  var items = [[t.name, t.price], LIQUID, t.cart];
+  var items = [[t.name, t.price, t.img], LIQUID, t.cart];
   var sum = 0; items.forEach(function (x) { sum += x[1]; });
+  var tiles = items.map(function (x) { return '<div class="tile">' + pic(x[2], x[0]) + '</div>'; }).join('<span class="plus">+</span>');
   return '<div class="kit">' +
-    '<p class="kit-title">Приклад набору для старту</p>' +
+    '<p class="kit-title">Приклад набору: под + рідина + картридж</p>' +
     items.map(function (x) { return '<div class="kit-row"><span>' + esc(x[0]) + '</span><b>' + x[1] + ' грн</b></div>'; }).join('') +
-    '<div class="kit-row kit-sum"><span>Звичайна ціна</span><s>' + sum + ' грн</s></div>' +
-    '<div class="kit-row kit-sum"><span>З промокодом ' + PROMO + '</span><b class="gold">' + off(sum) + ' грн</b></div>' +
-    '<p class="muted">У магазині є рідини Chaser, Elf Liq, Flavorlab, Lucky і картриджі до всіх наших подів</p>' +
+    '<div class="combo combo-bad"><div class="tiles">' + tiles + '</div>' +
+      '<svg class="cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6 6L94 94M94 6L6 94"/></svg>' +
+      '<p class="combo-price"><span>Без промокоду</span><s>' + sum + ' грн</s></p></div>' +
+    '<div class="combo combo-good"><div class="tiles">' + tiles + '</div>' +
+      '<p class="combo-price"><span>З промокодом ' + PROMO + '</span><b>' + off(sum) + ' грн</b></p></div>' +
+    '<p class="muted">Ти економиш ' + (sum - off(sum)) + ' грн. У магазині є рідини Chaser, Elf Liq, Flavorlab, Lucky і картриджі до всіх наших подів</p>' +
   '</div>';
 }
 
@@ -385,6 +405,7 @@ function result() {
     '<p class="result-tag">Твоя подсистема</p>' +
     '<h1 class="result-title"><em>' + esc(t.name) + '</em></h1>' +
     '<p class="muted">Твій тип: <b style="color:var(--text)">' + esc(t.type) + '</b></p>' +
+    '<div class="pod-photo">' + pic(t.img, t.name) + '</div>' +
     '<div class="promo">' +
       '<p class="muted">Твоя знижка за квіз</p>' +
       '<div class="big">' + DISCOUNT + '</div>' +
