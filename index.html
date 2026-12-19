@@ -318,6 +318,18 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; }
 .scale-bar { height: 8px; background: #1f1a14; border-radius: 4px; overflow: hidden; }
 .scale-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--pink)); width: 50%; box-shadow: 0 0 8px var(--pink); }
 </style>
+<!-- Аналітика: GoatCounter (статистика на https://kspkviz.goatcounter.com) -->
+<script>
+window.goatcounter = { allow_local: false };
+function track(path, title) {
+  try {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: path, title: title || path, event: true });
+    }
+  } catch (e) {}
+}
+</script>
+<script data-goatcounter="https://kspkviz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="container" id="app">
@@ -380,10 +392,10 @@ h1, h2, h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; }
       <button class="btn btn-primary" onclick="copyCode()" id="copyBtn">Скопіювати промокод</button>
       <div style="font-size:13px;color:var(--muted);margin-top:4px">Введи його при оформленні замовлення в боті</div>
     </div>
-    <a href="https://t.me/King_smook_pod_bot?start=BpAm74G1HcHEsMB" target="_blank" class="btn btn-primary" style="text-decoration:none;display:block;text-align:center">Забрати знижку в магазині</a>
-    <a href="https://t.me/+bJxzKODc8NJiYjEy" target="_blank" class="btn btn-secondary" style="text-decoration:none;display:block;text-align:center">Наш тг-канал: розіграші й новинки</a>
+    <a href="https://t.me/King_smook_pod_bot?start=BpAm74G1HcHEsMB" target="_blank" onclick="track('click-bot', 'Перехід у бот-магазин')" class="btn btn-primary" style="text-decoration:none;display:block;text-align:center">Забрати знижку в магазині</a>
+    <a href="https://t.me/+bJxzKODc8NJiYjEy" target="_blank" onclick="track('click-channel', 'Перехід у тг-канал')" class="btn btn-secondary" style="text-decoration:none;display:block;text-align:center">Наш тг-канал: розіграші й новинки</a>
     <button class="btn btn-secondary" onclick="restart()">Пройти ще раз</button>
-    <div class="footer-note">Питання по подах: <a href="https://t.me/manager_king_smook_pod" style="color:var(--gold)">@manager_king_smook_pod</a></div>
+    <div class="footer-note">Питання по подах: <a href="https://t.me/manager_king_smook_pod" onclick="track('click-manager', 'Написав менеджеру')" style="color:var(--gold)">@manager_king_smook_pod</a></div>
   </div>
 </div>
 
@@ -414,7 +426,12 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 
+const resultSlugs = ['xros6mini-anya', 'xros5mini-diana', 'xros6-sonya', 'ursa-nano-pro-nastya', 'xros-pro2-vika'];
+let firstStartDone = false;
+
 function startQuiz() {
+  track(firstStartDone ? 'quiz-restart' : 'quiz-start', firstStartDone ? 'Почав квіз ще раз' : 'Почав квіз');
+  firstStartDone = true;
   current = 0;
   answers = [];
   showScreen('quiz');
@@ -441,6 +458,10 @@ function renderQuestion() {
 }
 
 function selectOption(i) {
+  if (answers[current] === undefined) {
+    const q = questions[current];
+    track('q' + (current + 1) + '-' + (i + 1), 'Питання ' + (current + 1) + ': ' + q.q + ' → ' + q.opts[i].t);
+  }
   answers[current] = i;
   document.querySelectorAll('.option').forEach((el, idx) => {
     el.classList.toggle('selected', idx === i);
@@ -468,7 +489,9 @@ function getScore() {
 
 function showResult() {
   const score = getScore();
-  const res = results.find(r => score >= r.min && score <= r.max);
+  const resIdx = results.findIndex(r => score >= r.min && score <= r.max);
+  const res = results[resIdx];
+  track('result-' + resultSlugs[resIdx], 'Результат: ' + res.girl + ' / ' + res.pod);
   const img = document.getElementById('resultImg');
   img.src = res.img;
   document.getElementById('podName').textContent = res.pod;
@@ -483,6 +506,7 @@ function showResult() {
 }
 
 function copyCode() {
+  track('click-copy-promo', 'Скопіював промокод TIKTOK10');
   navigator.clipboard.writeText('TIKTOK10').then(() => {
     document.getElementById('copyBtn').textContent = 'Скопійовано ✓';
     setTimeout(() => document.getElementById('copyBtn').textContent = 'Скопіювати промокод', 2000);
