@@ -492,6 +492,7 @@ function showResult() {
   const resIdx = results.findIndex(r => score >= r.min && score <= r.max);
   const res = results[resIdx];
   track('result-' + resultSlugs[resIdx], 'Результат: ' + res.girl + ' / ' + res.pod);
+  track('quiz-finish', 'Дійшов до результату');
   const img = document.getElementById('resultImg');
   img.src = res.img;
   document.getElementById('podName').textContent = res.pod;

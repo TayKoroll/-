@@ -356,6 +356,7 @@ function result() {
   var r = score();
   var t = r.pod;
   track("result-" + SLUGS[PODS.indexOf(t)], "Простий квіз: результат " + t.name);
+  track("quiz-finish", "Простий квіз: дійшов до результату");
   var maxScore = QUESTIONS.length * 2;
   var html =
     '<p class="result-tag">Твоя подсистема</p>' +
