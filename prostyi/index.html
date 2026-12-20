@@ -106,6 +106,7 @@ p { margin: 0; }
 .btn-gold { background: var(--gold); color: #1a1205; }
 .btn-gold:hover { background: #ffd566; }
 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn-smak { border-color: var(--gold); color: var(--gold); }
 .btn-ghost:hover { border-color: var(--gold-soft); }
 .age { font-size: 12px; color: var(--gold-soft); text-align: center; }
 
@@ -425,6 +426,7 @@ function result() {
       '<p class="muted">Шкала показує, до чого ти ближчий: до компактного пода чи до потужного</p></div>' +
     '<div class="row">' +
       '<a class="btn btn-gold" id="tobot2" href="' + SHOP_BOT + '" target="_blank" rel="noopener">Перейти в магазин</a>' +
+      '<a class="btn btn-ghost btn-smak" id="tosmak" href="../smak/">🍓 Який смак рідини тобі підійде?</a>' +
       '<button class="btn btn-ghost" id="share" type="button">Скинути квіз другу</button>' +
       '<a class="btn btn-ghost" id="tochannel" href="' + CHANNEL + '" target="_blank" rel="noopener">Наш тг-канал: розіграші й новинки</a>' +
       '<button class="btn btn-ghost" id="again" type="button">Пройти ще раз</button>' +
@@ -475,6 +477,7 @@ function result() {
     }
   });
   document.getElementById("again").addEventListener("click", intro);
+  document.getElementById("tosmak").addEventListener("click", function () { track("click-smak", "Простий квіз: перейшов у квіз смаку"); });
   document.getElementById("tochannel").addEventListener("click", function () { track("click-channel", "Простий квіз: перехід у канал"); });
   app.querySelector('.foot a').addEventListener("click", function () { track("click-manager", "Простий квіз: менеджер"); });
 }
