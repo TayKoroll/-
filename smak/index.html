@@ -267,60 +267,134 @@ var DISCOUNT = "−10%";
 var IMG = "https://crm.tgmall.io/static/";
 function off(n) { return Math.round(n * 0.9); }
 
-/* Профілі смаку. Смаки взято з наявності в магазині (tgmall) 2026-12-20.
-   flavors: [смак, лінійка, ціна, фото] */
-var TYPES = {
-  ice:    { slug: "ice", emoji: "🧊", name: "Крижана свіжість", type: "Тобі треба, щоб аж морозило",
-    text: "Ти любиш, коли кожна затяжка освіжає, як ковток води з льодом. Тобі підійдуть смаки з ментолом і м'ятою: вони чисті, не приторні й не набридають навіть за день.",
-    flavors: [["Крижана Малина", "Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"], ["М'ята", "Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"], ["Arctic House", "Chaser Beat, 30 мл", 349, "55o5h5r1kb"]] },
-  berry:  { slug: "berry", emoji: "🫐", name: "Ягідний мікс", type: "Соковиті ягоди з кислинкою",
-    text: "Тобі заходять ягоди: чорниця, смородина, малина. Смак яскравий, з легкою кислинкою, і не нудить навіть після кількох годин.",
-    flavors: [["Кисла Чорниця", "Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"], ["Triple Berry", "Chaser Black, 30 мл", 320, "S7vmKCiSix"], ["Blueberry Blackcurrant", "Lucky Chrome, 30 мл", 380, "MJUojmxNFo"]] },
-  tropic: { slug: "tropic", emoji: "🥭", name: "Тропічне літо", type: "Солодкі соковиті фрукти",
-    text: "Манго, маракуя, драгонфрут: тобі подобається солодкий і насичений смак, як у фреші на пляжі. Такі рідини добре розкриваються навіть на тугій затяжці.",
-    flavors: [["Cold Mango", "Lucky, 30 мл", 350, "q5oyrPUCf5"], ["Жовтий Драгонфрут", "Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"], ["Passion Fruit Melon Mango", "Lucky, 30 мл", 350, "q5oyrPUCf5"]] },
-  lemon:  { slug: "lemonade", emoji: "🍋", name: "Лимонадний вайб", type: "Кисло-солодко і з газиком",
-    text: "Тобі до душі смаки, схожі на холодний лимонад чи газировку: кисло-солодкі, бадьорі й легкі. Їх можна парити весь день, і вони не набридають.",
-    flavors: [["Cherry Lemonade", "Lucky, 30 мл", 350, "q5oyrPUCf5"], ["Блакитна Малина Лимонад", "Chaser MIX, 30 мл", 329, "FZv657utxT"], ["Cola", "Flavorlab Ripe, 30 мл", 309, "794IWOdyi0"]] },
-  dessert:{ slug: "dessert", emoji: "🍰", name: "Солодкоїжка", type: "Десерти й випічка",
-    text: "Ти любиш, коли пар пахне кондитерською: чізкейк, печиво, карамель. Смак м'який і вершковий, ідеально до кави.",
-    flavors: [["Raspberry Cheesecake", "Flavorlab M Cake, 30 мл", 279, "B8qtlSaaOZ"], ["Caramel Hazelnuts", "Flavorlab M Cake, 30 мл", 279, "B8qtlSaaOZ"], ["Cookie", "Flavorlab M Cake, 30 мл", 279, "B8qtlSaaOZ"]] },
-  tobacco:{ slug: "tobacco", emoji: "🚬", name: "Класика", type: "Тютюновий смак без диму",
-    text: "Тобі ближчий знайомий смак тютюну, як від сигарети, але без запаху диму на одязі. Добре підходить, якщо ти переходиш із сигарет.",
-    flavors: [["Тютюн", "Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"], ["Capitan Black", "Flavorlab Aroma Max, 30 мл", 279, "Kkis1984EC"], ["Parliament", "Flavorlab Aroma Max, 30 мл", 279, "Kkis1984EC"]] }
+/* Смаки з наявності в магазині (tgmall), 2026-12-20.
+   Кожна рідина має теги смаку з вагами. Відповіді збирають «смаковий профіль»
+   (теги з плюсом і мінусом), і випадають 3 рідини, які найкраще з ним збігаються. */
+var LINES = {
+  cp:    ["Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"],
+  beat:  ["Chaser Beat, 30 мл", 349, "55o5h5r1kb"],
+  black: ["Chaser Black, 30 мл", 320, "S7vmKCiSix"],
+  mix:   ["Chaser MIX, 30 мл", 329, "FZv657utxT"],
+  lucky: ["Lucky, 30 мл", 350, "q5oyrPUCf5"],
+  chrome:["Lucky Chrome, 30 мл", 380, "MJUojmxNFo"],
+  cake:  ["Flavorlab M Cake, 30 мл", 279, "B8qtlSaaOZ"],
+  aroma: ["Flavorlab Aroma Max, 30 мл", 279, "Kkis1984EC"],
+  ripe:  ["Flavorlab Ripe, 30 мл", 309, "794IWOdyi0"],
+  fl350: ["Flavorlab FL350, 30 мл", 319, "F4PVJENkZk"]
 };
-var ORDER = ["dessert", "lemon", "tropic", "tobacco", "berry", "ice"];
+/* [назва, лінійка, тип для заголовка, теги] */
+var FLAVORS = [
+  ["Крижана Малина", "cp", "ice", { berry: 2, ice: 3, sweet: 1 }],
+  ["М'ята", "cp", "ice", { mint: 4, ice: 2 }],
+  ["Чорниця Ментол", "cp", "ice", { berry: 2, ice: 3 }],
+  ["Смородина Ментол", "cp", "ice", { berry: 2, sour: 1, ice: 3 }],
+  ["Кавун Ментол", "cp", "melon", { melon: 3, ice: 3, sweet: 1 }],
+  ["Arctic House", "beat", "ice", { ice: 4, mint: 2 }],
+  ["Blue Ice Beat", "beat", "ice", { ice: 3, berry: 2, sweet: 1 }],
+  ["Blueberry Menthol", "fl350", "ice", { berry: 2, ice: 3 }],
+  ["Кисла Чорниця", "cp", "berry", { berry: 3, sour: 3 }],
+  ["Ягоди", "cp", "berry", { berry: 3, sweet: 2 }],
+  ["Полуниця", "cp", "berry", { berry: 2, sweet: 3 }],
+  ["Вишня", "cp", "berry", { cherry: 4, berry: 1, sweet: 1 }],
+  ["Агрус", "cp", "berry", { berry: 2, sour: 3 }],
+  ["Triple Berry", "black", "berry", { berry: 4, sweet: 2 }],
+  ["Blackberry Sour Raspberry", "black", "berry", { berry: 3, sour: 4 }],
+  ["Grape Cherry", "beat", "berry", { cherry: 3, grape: 3, sweet: 2 }],
+  ["Forest Berry Mint", "chrome", "berry", { berry: 3, mint: 2, ice: 1 }],
+  ["Жовтий Драгонфрут", "cp", "tropic", { tropic: 3, sweet: 2 }],
+  ["Банан", "cp", "tropic", { tropic: 2, sweet: 3 }],
+  ["Персик", "cp", "tropic", { peach: 4, sweet: 2 }],
+  ["Icy Peach Flow", "beat", "tropic", { peach: 4, ice: 3, sweet: 1 }],
+  ["Гуава Персик", "mix", "tropic", { tropic: 3, peach: 2, sweet: 2 }],
+  ["Cold Mango", "lucky", "tropic", { tropic: 4, ice: 2, sweet: 2 }],
+  ["Passion Fruit Melon Mango", "lucky", "tropic", { tropic: 4, melon: 1, sweet: 2, sour: 1 }],
+  ["Kiwi Mango Ice", "aroma", "tropic", { tropic: 3, ice: 3, sour: 1 }],
+  ["Кавун", "cp", "melon", { melon: 4, sweet: 2 }],
+  ["Диня", "cp", "melon", { melon: 4, sweet: 3 }],
+  ["Watermelon Wave", "beat", "melon", { melon: 4, sweet: 2, ice: 1 }],
+  ["Кавун Яблуко", "mix", "melon", { melon: 3, apple: 2, sour: 1 }],
+  ["Coconut Melon", "lucky", "melon", { melon: 3, tropic: 2, sweet: 2 }],
+  ["Watermelon Lemon", "fl350", "melon", { melon: 3, citrus: 2, sour: 2 }],
+  ["Melon", "ripe", "melon", { melon: 4, sweet: 2 }],
+  ["Лимон", "cp", "lemon", { citrus: 4, sour: 3 }],
+  ["Lemon Mint", "black", "lemon", { citrus: 3, mint: 3, ice: 1, sour: 2 }],
+  ["Mojito Drift", "beat", "lemon", { citrus: 3, mint: 3, soda: 2, ice: 1 }],
+  ["Cherry Lemonade", "lucky", "lemon", { soda: 4, cherry: 2, sour: 2, citrus: 1 }],
+  ["Mojito Lemonade", "lucky", "lemon", { soda: 4, mint: 3, citrus: 2 }],
+  ["Блакитна Малина Лимонад", "mix", "lemon", { soda: 4, berry: 2, sour: 2, sweet: 1 }],
+  ["Plum Lemonade", "black", "lemon", { soda: 4, sour: 2, sweet: 1 }],
+  ["Cola Lemonade", "lucky", "cola", { cola: 5, soda: 3, sweet: 2 }],
+  ["Cream Soda Lemonade", "lucky", "cola", { cola: 3, soda: 3, sweet: 3, dessert: 1 }],
+  ["Cola", "ripe", "cola", { cola: 6, soda: 3, sweet: 2 }],
+  ["Raspberry Cheesecake", "cake", "dessert", { dessert: 4, berry: 2, sweet: 3 }],
+  ["Caramel Hazelnuts", "cake", "dessert", { dessert: 5, sweet: 3 }],
+  ["Cookie", "cake", "dessert", { dessert: 5, sweet: 2 }],
+  ["Lemon Pie", "cake", "dessert", { dessert: 4, citrus: 2, sweet: 2 }],
+  ["Apple Pie", "cake", "dessert", { dessert: 4, apple: 2, sweet: 2 }],
+  ["Bubblegum", "black", "dessert", { dessert: 2, sweet: 4 }],
+  ["Тютюн", "cp", "tobacco", { tobacco: 6 }],
+  ["Capitan Black", "aroma", "tobacco", { tobacco: 5, sweet: 1, dessert: 1 }],
+  ["Parliament", "aroma", "tobacco", { tobacco: 6 }]
+];
 
-/* Кожен варіант дає бали типам смаку */
+var TYPES = {
+  ice:    { emoji: "🧊", name: "Крижана свіжість", type: "Тобі треба, щоб аж морозило",
+    text: "Ти любиш, коли кожна затяжка освіжає, як ковток води з льодом. Тобі підійдуть смаки з ментолом і холодком: чисті, не приторні й не набридають навіть за день." },
+  berry:  { emoji: "🫐", name: "Ягідний мікс", type: "Соковиті ягоди",
+    text: "Тобі заходять ягоди: чорниця, малина, вишня. Смак яскравий і натуральний, не нудить навіть після кількох годин." },
+  tropic: { emoji: "🥭", name: "Тропічне літо", type: "Солодкі соковиті фрукти",
+    text: "Манго, персик, маракуя: тобі подобається солодкий і насичений смак, як у фреші на пляжі." },
+  melon:  { emoji: "🍉", name: "Кавунова свіжість", type: "Кавун і диня",
+    text: "Тобі до душі легкий соковитий смак кавуна й дині: солодкий, але свіжий, такий можна парити весь день." },
+  lemon:  { emoji: "🍋", name: "Лимонадний вайб", type: "Кисло-солодко і з газиком",
+    text: "Тобі до душі смаки, схожі на холодний лимонад: кисло-солодкі, бадьорі й легкі." },
+  cola:   { emoji: "🥤", name: "Газировка", type: "Кола і крем-сода",
+    text: "Ти любиш смак, як у холодної коли чи крем-соди: солодкий, з газиком і знайомий з дитинства." },
+  dessert:{ emoji: "🍰", name: "Солодкоїжка", type: "Десерти й випічка",
+    text: "Ти любиш, коли пар пахне кондитерською: чізкейк, печиво, карамель. Смак м'який і солодкий, ідеально до кави." },
+  tobacco:{ emoji: "🚬", name: "Класика", type: "Тютюновий смак без диму",
+    text: "Тобі ближчий знайомий смак тютюну, як від сигарети, але без запаху диму на одязі. Добре підходить, якщо ти переходиш із сигарет." }
+};
+
+/* Кожен варіант додає або віднімає вагу тегам смаку */
 var QUESTIONS = [
   { q: "Що візьмеш попити в спеку?", o: [
-    ["Воду з льодом і м'ятою", { ice: 2 }],
+    ["Воду з льодом і м'ятою", { ice: 2, mint: 1 }],
     ["Ягідний морс", { berry: 2 }],
-    ["Манговий смузі", { tropic: 2 }],
-    ["Холодний лимонад або колу", { lemon: 2 }] ] },
-  { q: "Обери десерт", o: [
-    ["Чізкейк або печиво", { dessert: 2 }],
-    ["Фруктовий салат", { tropic: 1, berry: 1 }],
-    ["Фруктовий лід", { ice: 1, lemon: 1 }],
-    ["Я не їм солодке", { tobacco: 2 }] ] },
+    ["Манговий смузі", { tropic: 2, sweet: 1 }],
+    ["Холодний лимонад", { soda: 2, citrus: 1 }],
+    ["Колу", { cola: 3, soda: 1 }] ] },
+  { q: "Який фрукт чи ягода тобі найсмачніші?", o: [
+    ["Кавун або диня", { melon: 3 }],
+    ["Манго, маракуя, ананас", { tropic: 3 }],
+    ["Чорниця, малина, ожина", { berry: 3 }],
+    ["Вишня або виноград", { cherry: 3, grape: 3 }],
+    ["Персик", { peach: 3 }],
+    ["Лимон або лайм", { citrus: 3 }] ] },
   { q: "Скільки холодку хочеш?", o: [
-    ["Щоб аж морозило", { ice: 2 }],
-    ["Трошки, для свіжості", { berry: 1, lemon: 1 }],
-    ["Без холодку", { dessert: 1, tobacco: 1, tropic: 1 }] ] },
+    ["Щоб аж морозило", { ice: 3 }],
+    ["Трошки, для свіжості", { ice: 1 }],
+    ["Без холодку взагалі", { ice: -3 }] ] },
   { q: "Солодке чи кисле?", o: [
-    ["Солодке", { tropic: 1, dessert: 2 }],
-    ["Кисло-солодке", { lemon: 2, berry: 1 }],
-    ["Кислинка, щоб аж щипало", { berry: 2 }],
-    ["Ні те, ні те", { tobacco: 1, ice: 1 }] ] },
+    ["Солодке", { sweet: 2, sour: -1 }],
+    ["Кисло-солодке", { sweet: 1, sour: 1 }],
+    ["Кислинка, щоб аж щипало", { sour: 3, sweet: -1 }] ] },
+  { q: "Як тобі м'ята?", o: [
+    ["Обожнюю", { mint: 3 }],
+    ["Нормально", {}],
+    ["Не люблю", { mint: -4 }] ] },
+  { q: "Смак як у лимонаду чи коли?", o: [
+    ["Так, з газиком", { soda: 2 }],
+    ["Можна інколи", {}],
+    ["Ні, хочу чистий фрукт", { soda: -3, cola: -3 }] ] },
+  { q: "А десерти: чізкейк, печиво, карамель?", o: [
+    ["Обожнюю", { dessert: 3, sweet: 1 }],
+    ["Інколи можна", {}],
+    ["Ні, не моє", { dessert: -4 }] ] },
   { q: "Курив або куриш сигарети?", o: [
-    ["Так, і хочу схожий смак", { tobacco: 3 }],
-    ["Курив, але хочу щось нове", { ice: 1, berry: 1 }],
-    ["Ні, ніколи", { tropic: 1, lemon: 1, dessert: 1 }] ] },
-  { q: "Обери свій вайб", o: [
-    ["Ранок, кава, спокій", { dessert: 1, tobacco: 1 }],
-    ["Пляж і сонце", { tropic: 2 }],
-    ["Тусовка з друзями", { lemon: 1, berry: 1 }],
-    ["Зимова прогулянка", { ice: 2 }] ] }
+    ["Так, і хочу схожий смак", { tobacco: 4 }],
+    ["Курив, але хочу щось нове", { tobacco: -2 }],
+    ["Ні, ніколи", { tobacco: -4 }] ] }
 ];
 
 var started = false;
@@ -341,8 +415,8 @@ function intro() {
   step = 0; answers = [];
   render(
     '<h1>Який <em>смак рідини</em> підійде саме тобі?</h1>' +
-    '<p>6 питань про твій смак. В кінці отримаєш 3 рідини з нашого магазину, які тобі зайдуть, і промокод на знижку.</p>' +
-    '<div class="chips"><span class="chip"><b>6</b> питань</span><span class="chip"><b>30</b> секунд</span><span class="chip"><b>' + DISCOUNT + '</b> на будь-яку покупку</span></div>' +
+    '<p>8 коротких питань про твій смак. В кінці отримаєш 3 рідини з нашого магазину, які тобі зайдуть, і промокод на знижку.</p>' +
+    '<div class="chips"><span class="chip"><b>8</b> питань</span><span class="chip"><b>1</b> хвилина</span><span class="chip"><b>' + DISCOUNT + '</b> на будь-яку покупку</span></div>' +
     '<button class="btn btn-gold" id="start" type="button">Почати</button>' +
     '<p class="age">18+</p>'
   );
@@ -357,7 +431,7 @@ function question() {
   var i = step - 1;
   var item = QUESTIONS[i];
   var total = QUESTIONS.length;
-  var letters = ["А", "Б", "В", "Г"];
+  var letters = ["А", "Б", "В", "Г", "Ґ", "Д"];
   var html =
     '<div class="progress"><div class="progress-top"><span>Питання <b>' + step + '</b> / ' + total + '</span>' +
     (i > 0 ? '<button class="back" id="back" type="button">← Назад</button>' : '') + '</div>' +
@@ -387,16 +461,32 @@ function question() {
   if (back) back.addEventListener("click", function () { step--; question(); });
 }
 
-function pick() {
-  var pts = {};
-  ORDER.forEach(function (k) { pts[k] = 0; });
+function profile() {
+  var pr = {};
   answers.forEach(function (k, i) {
     var add = QUESTIONS[i].o[k][1];
-    for (var t in add) pts[t] += add[t];
+    for (var t in add) pr[t] = (pr[t] || 0) + add[t];
   });
-  var best = ORDER[0];
-  ORDER.forEach(function (k) { if (pts[k] > pts[best]) best = k; });
-  return TYPES[best];
+  return pr;
+}
+
+function pick() {
+  var pr = profile();
+  var scored = FLAVORS.map(function (f, idx) {
+    var sc = 0;
+    for (var t in f[3]) sc += (pr[t] || 0) * f[3][t];
+    return { f: f, sc: sc, idx: idx };
+  });
+  scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+  /* Тип визначає найкраща рідина, і всі 3 рідини беремо з цього типу,
+     щоб результат був цілісний (не лимонади впереміш з колою) */
+  var cat = scored[0].f[2];
+  var top = scored.filter(function (x) { return x.f[2] === cat; }).slice(0, 3).map(function (x) { return x.f; });
+  var t = TYPES[top[0][2]];
+  t.slug = top[0][2] === "lemon" ? "lemonade" : top[0][2];
+  t.flavors = top.map(function (f) { var L = LINES[f[1]]; return [f[0], L[0], L[1], L[2]]; });
+  t.top = top;
+  return t;
 }
 
 function result() {
