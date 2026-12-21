@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Який смак рідини тобі підійде? | KING SMOOK POD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Чорно-золотий світ KING_SMOOK_POD: одна вузька колонка-картка, як екран телефона. Версія для тг-бота («для своїх», промокод CREW10) */
+  --bg: #0b0907;
+  --surface: #15110c;
+  --line: #3a2f1c;
+  --gold: #ffc83a;
+  --gold-soft: #a89a78;
+  --text: #ffffff;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(255,200,58,.16), transparent 60%),
+    radial-gradient(80% 40% at 50% 110%, rgba(255,200,58,.08), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+.card {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: var(--text);
+}
+.brand svg { width: 26px; height: 20px; flex: none; }
+.panel {
+  background: linear-gradient(180deg, rgba(255,200,58,.06), rgba(255,200,58,0) 40%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 0 0 1px rgba(255,200,58,.04) inset, 0 20px 50px rgba(0,0,0,.45);
+}
+h1, h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.2;
+}
+h1 { font-size: 26px; font-weight: 800; }
+h1 em, h2 em { font-style: normal; color: var(--gold); }
+h2 { font-size: 20px; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--gold-soft); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--gold-soft);
+}
+.chip b { color: var(--gold); font-weight: 700; }
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font: 700 16px/1.2 var(--font-body);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn:focus-visible, .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn-gold { background: var(--gold); color: #1a1205; }
+.btn-gold:hover { background: #ffd566; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--gold-soft); }
+.age { font-size: 12px; color: var(--gold-soft); text-align: center; }
+
+/* Питання */
+.progress { display: flex; flex-direction: column; gap: 8px; }
+.progress-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 13px; color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+.progress-top b { color: var(--gold); font-family: var(--font-display); font-size: 14px; }
+.bar { height: 6px; border-radius: 99px; background: #2a2216; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .3s ease; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  appearance: none;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: #1c1710;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: 600 15px/1.35 var(--font-body);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.opt:hover { border-color: var(--gold-soft); }
+.opt.picked { border-color: var(--gold); background: #2a2010; }
+.opt .k {
+  flex: none;
+  width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  font: 700 13px var(--font-display);
+}
+.opt.picked .k { background: var(--gold); color: #1a1205; border-color: var(--gold); }
+.back {
+  background: none; border: 0; color: var(--gold-soft);
+  font: 600 14px var(--font-body); cursor: pointer; padding: 4px 0; align-self: flex-start;
+}
+.back:hover { color: var(--text); }
+
+/* Результат */
+.result-tag {
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft);
+}
+.result-title { font-size: 28px; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.spec {
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.spec span { font-size: 12px; color: var(--gold-soft); }
+.spec b { font-size: 14px; font-weight: 700; }
+.match { display: flex; flex-direction: column; gap: 10px; }
+.match .bar { height: 8px; }
+
+.promo {
+  border: 1.5px dashed var(--gold);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  text-align: center;
+  background: rgba(255,200,58,.05);
+}
+.promo .big { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--gold); line-height: 1; }
+.code {
+  cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .12em;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  user-select: all; -webkit-user-select: all;
+}
+.kit { text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.kit-title { font: 700 14px var(--font-display); color: var(--text); }
+.kit-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.kit-row span { color: var(--gold-soft); }
+.kit-row b, .kit-row s { white-space: nowrap; }
+.kit-sum { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 700; }
+.kit-sum + .kit-sum { border-top: 0; padding-top: 0; }
+.pod-photo { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1; background: #000; box-shadow: 0 0 40px rgba(255,200,58,.18); }
+.pod-photo img, .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.combo { position: relative; border-radius: 16px; padding: 12px; background: #0e0b08; display: flex; flex-direction: column; gap: 10px; }
+.combo-bad { border: 1.5px solid #ff3b3b; box-shadow: 0 0 24px rgba(255,59,59,.45), inset 0 0 18px rgba(255,59,59,.15); }
+.combo-good { border: 1.5px solid #2ee66b; box-shadow: 0 0 28px rgba(46,230,107,.5), inset 0 0 18px rgba(46,230,107,.15); }
+.tiles { display: flex; align-items: center; gap: 4px; }
+.tile { flex: 1; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #000; }
+.plus { color: var(--gold-soft); font-weight: 800; }
+.combo-bad .tiles { filter: saturate(.6) brightness(.8); }
+.cross { position: absolute; left: 12px; right: 12px; top: 12px; width: calc(100% - 24px); height: calc(100% - 60px); pointer-events: none; }
+.cross path { stroke: #ff3b3b; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; fill: none; filter: drop-shadow(0 0 4px rgba(255,59,59,.8)); }
+.combo-price { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
+.combo-price span { font-size: 13px; color: var(--gold-soft); }
+.combo-bad s { color: #ff6b6b; font-size: 20px; text-decoration-thickness: 2px; }
+.combo-good b { color: #2ee66b; font-size: 24px; font-family: var(--font-display); }
+.copied { font-size: 13px; color: var(--gold); min-height: 20px; }
+.row { display: flex; flex-direction: column; gap: 10px; }
+.row .hint { font-size: 13px; color: var(--gold-soft); text-align: center; margin-top: 4px; }
+.foot { text-align: center; font-size: 13px; color: var(--gold-soft); }
+.foot a { color: var(--gold); text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+
+.screen { animation: in .28s ease both; }
+@keyframes in { from { transform: translateY(8px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none; }
+  .bar i, .btn, .opt { transition: none; }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 22px; }
+  .result-title { font-size: 24px; }
+}
+</style>
+<style>
+.flv { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: #1c1710; }
+.flv img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex: none; background: #000; }
+.flv-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flv-txt b { font-size: 15px; }
+.flv-txt span { font-size: 13px; color: var(--gold-soft); }
+.flv-price { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.flv-price s { display: block; font-size: 12px; color: var(--gold-soft); }
+.flv-price b { color: #2ee66b; font-family: var(--font-display); font-size: 16px; }
+.emoji { font-size: 44px; line-height: 1; }
+.opts.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+</style>
+<!-- Аналітика: GoatCounter (kspkviz). Події квізу смаку для тг-бота мають префікс b- -->
+<script>
+function track(path, title) {
+  try {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'b-' + path, title: title || path, event: true });
+    }
+  } catch (e) {}
+}
+</script>
+<script data-goatcounter="https://kspkviz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="brand" aria-label="KING_SMOOK_POD">
+      <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 6l6 5 6-10 6 10 6-5-3 13H4z" fill="none" stroke="#ffc83a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      KING_SMOOK_POD
+    </div>
+    <div id="app"></div>
+  </main>
+</div>
+
+<script>
+{
+var SHOP_BOT = "https://t.me/King_smook_pod_bot?start=6IDFVEVxbVW6Es2";
+var CHANNEL = "https://t.me/+GmRa9zpMNMk3NTQy";
+var MANAGER = "https://t.me/manager_king_smook_pod";
+var POD_QUIZ = "../prostyi/";
+var PROMO = "CREW10";
+var DISCOUNT = "−10%";
+var IMG = "https://crm.tgmall.io/static/";
+function off(n) { return Math.round(n * 0.9); }
+
+/* Смаки з наявності в магазині (tgmall), 2026-12-20.
+   Кожна рідина має теги смаку з вагами. Відповіді збирають «смаковий профіль»
+   (теги з плюсом і мінусом), і випадають 3 рідини, які найкраще з ним збігаються. */
+var LINES = {
+  cp:    ["Chaser for Pods, 30 мл", 309, "aOZdCVNmQT"],
+  beat:  ["Chaser Beat, 30 мл", 349, "55o5h5r1kb"],
+  black: ["Chaser Black, 30 мл", 320, "S7vmKCiSix"],
+  mix:   ["Chaser MIX, 30 мл", 329, "FZv657utxT"],
+  lucky: ["Lucky, 30 мл", 350, "q5oyrPUCf5"],
+  chrome:["Lucky Chrome, 30 мл", 380, "MJUojmxNFo"],
+  cake:  ["Flavorlab M Cake, 30 мл", 279, "B8qtlSaaOZ"],
+  aroma: ["Flavorlab Aroma Max, 30 мл", 279, "Kkis1984EC"],
+  ripe:  ["Flavorlab Ripe, 30 мл", 309, "794IWOdyi0"],
+  fl350: ["Flavorlab FL350, 30 мл", 319, "F4PVJENkZk"]
+};
+/* [назва, лінійка, тип для заголовка, теги] */
+var FLAVORS = [
+  ["Крижана Малина", "cp", "ice", { berry: 2, ice: 3, sweet: 1 }],
+  ["М'ята", "cp", "ice", { mint: 4, ice: 2 }],
+  ["Чорниця Ментол", "cp", "ice", { berry: 2, ice: 3 }],
+  ["Смородина Ментол", "cp", "ice", { berry: 2, sour: 1, ice: 3 }],
+  ["Кавун Ментол", "cp", "melon", { melon: 3, ice: 3, sweet: 1 }],
+  ["Arctic House", "beat", "ice", { ice: 4, mint: 2 }],
+  ["Blue Ice Beat", "beat", "ice", { ice: 3, berry: 2, sweet: 1 }],
+  ["Blueberry Menthol", "fl350", "ice", { berry: 2, ice: 3 }],
+  ["Кисла Чорниця", "cp", "berry", { berry: 3, sour: 3 }],
+  ["Ягоди", "cp", "berry", { berry: 3, sweet: 2 }],
+  ["Полуниця", "cp", "berry", { berry: 2, sweet: 3 }],
+  ["Вишня", "cp", "berry", { cherry: 4, berry: 1, sweet: 1 }],
+  ["Агрус", "cp", "berry", { berry: 2, sour: 3 }],
+  ["Triple Berry", "black", "berry", { berry: 4, sweet: 2 }],
+  ["Blackberry Sour Raspberry", "black", "berry", { berry: 3, sour: 4 }],
+  ["Grape Cherry", "beat", "berry", { cherry: 3, grape: 3, sweet: 2 }],
+  ["Forest Berry Mint", "chrome", "berry", { berry: 3, mint: 2, ice: 1 }],
+  ["Жовтий Драгонфрут", "cp", "tropic", { tropic: 3, sweet: 2 }],
+  ["Банан", "cp", "tropic", { tropic: 2, sweet: 3 }],
+  ["Персик", "cp", "tropic", { peach: 4, sweet: 2 }],
+  ["Icy Peach Flow", "beat", "tropic", { peach: 4, ice: 3, sweet: 1 }],
+  ["Гуава Персик", "mix", "tropic", { tropic: 3, peach: 2, sweet: 2 }],
+  ["Cold Mango", "lucky", "tropic", { tropic: 4, ice: 2, sweet: 2 }],
+  ["Passion Fruit Melon Mango", "lucky", "tropic", { tropic: 4, melon: 1, sweet: 2, sour: 1 }],
+  ["Kiwi Mango Ice", "aroma", "tropic", { tropic: 3, ice: 3, sour: 1 }],
+  ["Кавун", "cp", "melon", { melon: 4, sweet: 2 }],
+  ["Диня", "cp", "melon", { melon: 4, sweet: 3 }],
+  ["Watermelon Wave", "beat", "melon", { melon: 4, sweet: 2, ice: 1 }],
+  ["Кавун Яблуко", "mix", "melon", { melon: 3, apple: 2, sour: 1 }],
+  ["Coconut Melon", "lucky", "melon", { melon: 3, tropic: 2, sweet: 2 }],
+  ["Watermelon Lemon", "fl350", "melon", { melon: 3, citrus: 2, sour: 2 }],
+  ["Melon", "ripe", "melon", { melon: 4, sweet: 2 }],
+  ["Лимон", "cp", "lemon", { citrus: 4, sour: 3 }],
+  ["Lemon Mint", "black", "lemon", { citrus: 3, mint: 3, ice: 1, sour: 2 }],
+  ["Mojito Drift", "beat", "lemon", { citrus: 3, mint: 3, soda: 2, ice: 1 }],
+  ["Cherry Lemonade", "lucky", "lemon", { soda: 4, cherry: 2, sour: 2, citrus: 1 }],
+  ["Mojito Lemonade", "lucky", "lemon", { soda: 4, mint: 3, citrus: 2 }],
+  ["Блакитна Малина Лимонад", "mix", "lemon", { soda: 4, berry: 2, sour: 2, sweet: 1 }],
+  ["Plum Lemonade", "black", "lemon", { soda: 4, sour: 2, sweet: 1 }],
+  ["Cola Lemonade", "lucky", "cola", { cola: 5, soda: 3, sweet: 2 }],
+  ["Cream Soda Lemonade", "lucky", "cola", { cola: 3, soda: 3, sweet: 3, dessert: 1 }],
+  ["Cola", "ripe", "cola", { cola: 6, soda: 3, sweet: 2 }],
+  ["Raspberry Cheesecake", "cake", "dessert", { dessert: 4, berry: 2, sweet: 3 }],
+  ["Caramel Hazelnuts", "cake", "dessert", { dessert: 5, sweet: 3 }],
+  ["Cookie", "cake", "dessert", { dessert: 5, sweet: 2 }],
+  ["Lemon Pie", "cake", "dessert", { dessert: 4, citrus: 2, sweet: 2 }],
+  ["Apple Pie", "cake", "dessert", { dessert: 4, apple: 2, sweet: 2 }],
+  ["Bubblegum", "black", "dessert", { dessert: 2, sweet: 4 }],
+  ["Тютюн", "cp", "tobacco", { tobacco: 6 }],
+  ["Capitan Black", "aroma", "tobacco", { tobacco: 5, sweet: 1, dessert: 1 }],
+  ["Parliament", "aroma", "tobacco", { tobacco: 6 }]
+];
+
+var TYPES = {
+  ice:    { emoji: "🧊", name: "Крижана свіжість", type: "Тобі треба, щоб аж морозило",
+    text: "Ти любиш, коли кожна затяжка освіжає, як ковток води з льодом. Тобі підійдуть смаки з ментолом і холодком: чисті, не приторні й не набридають навіть за день." },
+  berry:  { emoji: "🫐", name: "Ягідний мікс", type: "Соковиті ягоди",
+    text: "Тобі заходять ягоди: чорниця, малина, вишня. Смак яскравий і натуральний, не нудить навіть після кількох годин." },
+  tropic: { emoji: "🥭", name: "Тропічне літо", type: "Солодкі соковиті фрукти",
+    text: "Манго, персик, маракуя: тобі подобається солодкий і насичений смак, як у фреші на пляжі." },
+  melon:  { emoji: "🍉", name: "Кавунова свіжість", type: "Кавун і диня",
+    text: "Тобі до душі легкий соковитий смак кавуна й дині: солодкий, але свіжий, такий можна парити весь день." },
+  lemon:  { emoji: "🍋", name: "Лимонадний вайб", type: "Кисло-солодко і з газиком",
+    text: "Тобі до душі смаки, схожі на холодний лимонад: кисло-солодкі, бадьорі й легкі." },
+  cola:   { emoji: "🥤", name: "Газировка", type: "Кола і крем-сода",
+    text: "Ти любиш смак, як у холодної коли чи крем-соди: солодкий, з газиком і знайомий з дитинства." },
+  dessert:{ emoji: "🍰", name: "Солодкоїжка", type: "Десерти й випічка",
+    text: "Ти любиш, коли пар пахне кондитерською: чізкейк, печиво, карамель. Смак м'який і солодкий, ідеально до кави." },
+  tobacco:{ emoji: "🚬", name: "Класика", type: "Тютюновий смак без диму",
+    text: "Тобі ближчий знайомий смак тютюну, як від сигарети, але без запаху диму на одязі. Добре підходить, якщо ти переходиш із сигарет." }
+};
+
+/* Кожен варіант додає або віднімає вагу тегам смаку */
+var QUESTIONS = [
+  { q: "Що візьмеш попити в спеку?", o: [
+    ["Воду з льодом і м'ятою", { ice: 2, mint: 1 }],
+    ["Ягідний морс", { berry: 2 }],
+    ["Манговий смузі", { tropic: 2, sweet: 1 }],
+    ["Холодний лимонад", { soda: 2, citrus: 1 }],
+    ["Колу", { cola: 3, soda: 1 }] ] },
+  { q: "Який фрукт чи ягода тобі найсмачніші?", o: [
+    ["Кавун або диня", { melon: 3 }],
+    ["Манго, маракуя, ананас", { tropic: 3 }],
+    ["Чорниця, малина, ожина", { berry: 3 }],
+    ["Вишня або виноград", { cherry: 3, grape: 3 }],
+    ["Персик", { peach: 3 }],
+    ["Лимон або лайм", { citrus: 3 }] ] },
+  { q: "Скільки холодку хочеш?", o: [
+    ["Щоб аж морозило", { ice: 3 }],
+    ["Трошки, для свіжості", { ice: 1 }],
+    ["Без холодку взагалі", { ice: -3 }] ] },
+  { q: "Солодке чи кисле?", o: [
+    ["Солодке", { sweet: 2, sour: -1 }],
+    ["Кисло-солодке", { sweet: 1, sour: 1 }],
+    ["Кислинка, щоб аж щипало", { sour: 3, sweet: -1 }] ] },
+  { q: "Як тобі м'ята?", o: [
+    ["Обожнюю", { mint: 3 }],
+    ["Нормально", {}],
+    ["Не люблю", { mint: -4 }] ] },
+  { q: "Смак як у лимонаду чи коли?", o: [
+    ["Так, з газиком", { soda: 2 }],
+    ["Можна інколи", {}],
+    ["Ні, хочу чистий фрукт", { soda: -3, cola: -3 }] ] },
+  { q: "А десерти: чізкейк, печиво, карамель?", o: [
+    ["Обожнюю", { dessert: 3, sweet: 1 }],
+    ["Інколи можна", {}],
+    ["Ні, не моє", { dessert: -4 }] ] },
+  { q: "Курив або куриш сигарети?", o: [
+    ["Так, і хочу схожий смак", { tobacco: 4 }],
+    ["Курив, але хочу щось нове", { tobacco: -2 }],
+    ["Ні, ніколи", { tobacco: -4 }] ] }
+];
+
+var started = false;
+var app = document.getElementById("app");
+var answers = [];
+var step = 0;
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+function render(html) {
+  app.innerHTML = '<section class="panel screen">' + html + '</section>';
+  var first = app.querySelector("button, a");
+  if (first && step > 0) first.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function intro() {
+  step = 0; answers = [];
+  render(
+    '<h1>Який <em>смак рідини</em> підійде саме тобі?</h1>' +
+    '<p>8 коротких питань про твій смак. В кінці отримаєш 3 рідини з нашого магазину, які тобі зайдуть, і промокод на знижку.</p>' +
+    '<div class="chips"><span class="chip"><b>8</b> питань</span><span class="chip"><b>1</b> хвилина</span><span class="chip"><b>' + DISCOUNT + '</b> на будь-яку покупку</span></div>' +
+    '<button class="btn btn-gold" id="start" type="button">Почати</button>' +
+    '<p class="age">18+</p>'
+  );
+  document.getElementById("start").addEventListener("click", function () {
+    track(started ? "quiz-restart" : "quiz-start", started ? "Квіз смаку: почав ще раз" : "Квіз смаку: почав");
+    started = true;
+    step = 1; question();
+  });
+}
+
+function question() {
+  var i = step - 1;
+  var item = QUESTIONS[i];
+  var total = QUESTIONS.length;
+  var letters = ["А", "Б", "В", "Г", "Ґ", "Д"];
+  var html =
+    '<div class="progress"><div class="progress-top"><span>Питання <b>' + step + '</b> / ' + total + '</span>' +
+    (i > 0 ? '<button class="back" id="back" type="button">← Назад</button>' : '') + '</div>' +
+    '<div class="bar"><i style="width:' + Math.round((i / total) * 100) + '%"></i></div></div>' +
+    '<h2>' + esc(item.q) + '</h2><div class="opts">';
+  item.o.forEach(function (o, k) {
+    var picked = answers[i] === k ? " picked" : "";
+    html += '<button class="opt' + picked + '" type="button" data-k="' + k + '"><span class="k">' + letters[k] + '</span><span>' + esc(o[0]) + '</span></button>';
+  });
+  html += '</div>';
+  render(html);
+
+  app.querySelectorAll(".opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = Number(b.getAttribute("data-k"));
+      if (answers[i] === undefined) track("q" + (i + 1) + "-" + (k + 1), "Квіз смаку: питання " + (i + 1));
+      answers[i] = k;
+      app.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("picked"); });
+      b.classList.add("picked");
+      app.querySelector(".bar i").style.width = Math.round(((i + 1) / total) * 100) + "%";
+      setTimeout(function () {
+        if (step < total) { step++; question(); } else { result(); }
+      }, 220);
+    });
+  });
+  var back = document.getElementById("back");
+  if (back) back.addEventListener("click", function () { step--; question(); });
+}
+
+function profile() {
+  var pr = {};
+  answers.forEach(function (k, i) {
+    var add = QUESTIONS[i].o[k][1];
+    for (var t in add) pr[t] = (pr[t] || 0) + add[t];
+  });
+  return pr;
+}
+
+function pick() {
+  var pr = profile();
+  var scored = FLAVORS.map(function (f, idx) {
+    var sc = 0;
+    for (var t in f[3]) sc += (pr[t] || 0) * f[3][t];
+    return { f: f, sc: sc, idx: idx };
+  });
+  scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+  /* Тип визначає найкраща рідина, і всі 3 рідини беремо з цього типу,
+     щоб результат був цілісний (не лимонади впереміш з колою) */
+  var cat = scored[0].f[2];
+  var top = scored.filter(function (x) { return x.f[2] === cat; }).slice(0, 3).map(function (x) { return x.f; });
+  var t = TYPES[top[0][2]];
+  t.slug = top[0][2] === "lemon" ? "lemonade" : top[0][2];
+  t.flavors = top.map(function (f) { var L = LINES[f[1]]; return [f[0], L[0], L[1], L[2]]; });
+  t.top = top;
+  return t;
+}
+
+function result() {
+  step = QUESTIONS.length + 1;
+  var t = pick();
+  track("result-" + t.slug, "Квіз смаку: результат " + t.name);
+  track("quiz-finish", "Квіз смаку: дійшов до результату");
+  var html =
+    '<p class="result-tag">Твій смак</p>' +
+    '<div class="emoji" aria-hidden="true">' + t.emoji + '</div>' +
+    '<h1 class="result-title"><em>' + esc(t.name) + '</em></h1>' +
+    '<p class="muted">' + esc(t.type) + '</p>' +
+    '<p>' + esc(t.text) + '</p>' +
+    '<h2>3 рідини, які тобі зайдуть</h2>' +
+    t.flavors.map(function (f) {
+      return '<div class="flv"><img src="' + IMG + f[3] + '.webp" alt="' + esc(f[1]) + '" loading="lazy">' +
+        '<div class="flv-txt"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>' +
+        '<div class="flv-price"><s>' + f[2] + ' грн</s><b>' + off(f[2]) + ' грн</b></div></div>';
+    }).join("") +
+    '<p class="muted">Зелена ціна вже з промокодом ' + PROMO + '</p>' +
+    '<div class="promo">' +
+      '<p class="muted">Твій промокод для своїх</p>' +
+      '<div class="big">' + DISCOUNT + '</div>' +
+      '<div class="code" id="code" role="button" tabindex="0" title="Натисни, щоб скопіювати">' + PROMO + '</div>' +
+      '<p class="copied" id="copied" aria-live="polite">Натисни на код, щоб скопіювати</p>' +
+      '<a class="btn btn-gold" id="tobot" href="' + SHOP_BOT + '" target="_blank" rel="noopener">Перейти в магазин</a>' +
+    '</div>' +
+    '<div class="row">' +
+      '<a class="btn btn-ghost" id="tochannel" href="' + CHANNEL + '" target="_blank" rel="noopener">Наш тг-канал: розіграші й новинки</a>' +
+      '<button class="btn btn-ghost" id="again" type="button">Пройти ще раз</button>' +
+    '</div>' +
+    '<p class="foot">Питання по смаках: <a href="' + MANAGER + '" target="_blank" rel="noopener">@manager_king_smook_pod</a></p>';
+  render(html);
+
+  var msg = document.getElementById("copied");
+  var copiedOnce = false;
+  function copyCode(how) {
+    if (!copiedOnce) track("click-copy-promo", "Квіз смаку: скопіював промокод");
+    copiedOnce = true;
+    function fallback() {
+      var el = document.getElementById("code");
+      var range = document.createRange(); range.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      msg.textContent = "Промокод виділено, натисни «Копіювати»";
+    }
+    try {
+      navigator.clipboard.writeText(PROMO).then(function () {
+        msg.textContent = "Скопійовано ✓ " + PROMO;
+      }, how === "bot" ? function () {} : fallback);
+    } catch (e) { if (how !== "bot") fallback(); }
+  }
+  var code = document.getElementById("code");
+  code.addEventListener("click", function () { copyCode("tap"); });
+  code.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyCode("tap"); } });
+  document.getElementById("tobot").addEventListener("click", function () {
+    copyCode("bot");
+    track("click-bot", "Квіз смаку: перехід у бот");
+  });
+  document.getElementById("again").addEventListener("click", intro);
+  document.getElementById("tochannel").addEventListener("click", function () { track("click-channel", "Квіз смаку: перехід у канал"); });
+  app.querySelector('.foot a').addEventListener("click", function () { track("click-manager", "Квіз смаку: менеджер"); });
+}
+
+intro();
+}
+</script>
+</body>
+</html>
