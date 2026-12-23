@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Тест: чи доживе твій картридж? | KING SMOOK POD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Чорно-золотий світ KING_SMOOK_POD: одна вузька колонка-картка, як екран телефона. Тест «Поради, щоб картридж довше прожив», промокод GARIK5 */
+  --bg: #0b0907;
+  --surface: #15110c;
+  --line: #3a2f1c;
+  --gold: #ffc83a;
+  --gold-soft: #a89a78;
+  --text: #ffffff;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(255,200,58,.16), transparent 60%),
+    radial-gradient(80% 40% at 50% 110%, rgba(255,200,58,.08), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+.card {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: var(--text);
+}
+.brand svg { width: 26px; height: 20px; flex: none; }
+.panel {
+  background: linear-gradient(180deg, rgba(255,200,58,.06), rgba(255,200,58,0) 40%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 0 0 1px rgba(255,200,58,.04) inset, 0 20px 50px rgba(0,0,0,.45);
+}
+h1, h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.2;
+}
+h1 { font-size: 26px; font-weight: 800; }
+h1 em, h2 em { font-style: normal; color: var(--gold); }
+h2 { font-size: 20px; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--gold-soft); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--gold-soft);
+}
+.chip b { color: var(--gold); font-weight: 700; }
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font: 700 16px/1.2 var(--font-body);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn:focus-visible, .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn-gold { background: var(--gold); color: #1a1205; }
+.btn-gold:hover { background: #ffd566; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--gold-soft); }
+.age { font-size: 12px; color: var(--gold-soft); text-align: center; }
+
+/* Питання */
+.progress { display: flex; flex-direction: column; gap: 8px; }
+.progress-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 13px; color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+.progress-top b { color: var(--gold); font-family: var(--font-display); font-size: 14px; }
+.bar { height: 6px; border-radius: 99px; background: #2a2216; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--gold); border-radius: 99px; transition: width .3s ease; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  appearance: none;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: #1c1710;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: 600 15px/1.35 var(--font-body);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.opt:hover { border-color: var(--gold-soft); }
+.opt.picked { border-color: var(--gold); background: #2a2010; }
+.opt .k {
+  flex: none;
+  width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  font: 700 13px var(--font-display);
+}
+.opt.picked .k { background: var(--gold); color: #1a1205; border-color: var(--gold); }
+.back {
+  background: none; border: 0; color: var(--gold-soft);
+  font: 600 14px var(--font-body); cursor: pointer; padding: 4px 0; align-self: flex-start;
+}
+.back:hover { color: var(--text); }
+
+/* Результат */
+.result-tag {
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft);
+}
+.result-title { font-size: 28px; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.spec {
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.spec span { font-size: 12px; color: var(--gold-soft); }
+.spec b { font-size: 14px; font-weight: 700; }
+.match { display: flex; flex-direction: column; gap: 10px; }
+.match .bar { height: 8px; }
+
+.promo {
+  border: 1.5px dashed var(--gold);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  text-align: center;
+  background: rgba(255,200,58,.05);
+}
+.promo .big { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--gold); line-height: 1; }
+.code {
+  cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .12em;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  user-select: all; -webkit-user-select: all;
+}
+.kit { text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.kit-title { font: 700 14px var(--font-display); color: var(--text); }
+.kit-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.kit-row span { color: var(--gold-soft); }
+.kit-row b, .kit-row s { white-space: nowrap; }
+.kit-sum { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 700; }
+.kit-sum + .kit-sum { border-top: 0; padding-top: 0; }
+.pod-photo { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1; background: #000; box-shadow: 0 0 40px rgba(255,200,58,.18); }
+.pod-photo img, .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.combo { position: relative; border-radius: 16px; padding: 12px; background: #0e0b08; display: flex; flex-direction: column; gap: 10px; }
+.combo-bad { border: 1.5px solid #ff3b3b; box-shadow: 0 0 24px rgba(255,59,59,.45), inset 0 0 18px rgba(255,59,59,.15); }
+.combo-good { border: 1.5px solid #2ee66b; box-shadow: 0 0 28px rgba(46,230,107,.5), inset 0 0 18px rgba(46,230,107,.15); }
+.tiles { display: flex; align-items: center; gap: 4px; }
+.tile { flex: 1; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #000; }
+.plus { color: var(--gold-soft); font-weight: 800; }
+.combo-bad .tiles { filter: saturate(.6) brightness(.8); }
+.cross { position: absolute; left: 12px; right: 12px; top: 12px; width: calc(100% - 24px); height: calc(100% - 60px); pointer-events: none; }
+.cross path { stroke: #ff3b3b; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; fill: none; filter: drop-shadow(0 0 4px rgba(255,59,59,.8)); }
+.combo-price { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
+.combo-price span { font-size: 13px; color: var(--gold-soft); }
+.combo-bad s { color: #ff6b6b; font-size: 20px; text-decoration-thickness: 2px; }
+.combo-good b { color: #2ee66b; font-size: 24px; font-family: var(--font-display); }
+.copied { font-size: 13px; color: var(--gold); min-height: 20px; }
+.row { display: flex; flex-direction: column; gap: 10px; }
+.row .hint { font-size: 13px; color: var(--gold-soft); text-align: center; margin-top: 4px; }
+.foot { text-align: center; font-size: 13px; color: var(--gold-soft); }
+.foot a { color: var(--gold); text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+
+.screen { animation: in .28s ease both; }
+@keyframes in { from { transform: translateY(8px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none; }
+  .bar i, .btn, .opt { transition: none; }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 22px; }
+  .result-title { font-size: 24px; }
+}
+</style>
+<style>
+.flv { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: #1c1710; }
+.flv img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex: none; background: #000; }
+.flv-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flv-txt b { font-size: 15px; }
+.flv-txt span { font-size: 13px; color: var(--gold-soft); }
+.flv-price { margin-left: auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.flv-price s { display: block; font-size: 12px; color: var(--gold-soft); }
+.flv-price b { color: #2ee66b; font-family: var(--font-display); font-size: 16px; }
+.emoji { font-size: 44px; line-height: 1; }
+.opts.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+</style>
+<!-- Аналітика: GoatCounter (kspkviz). Події тесту про картридж мають префікс c- -->
+<script>
+function track(path, title) {
+  try {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'c-' + path, title: title || path, event: true });
+    }
+  } catch (e) {}
+}
+</script>
+<script data-goatcounter="https://kspkviz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="brand" aria-label="KING_SMOOK_POD">
+      <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 6l6 5 6-10 6 10 6-5-3 13H4z" fill="none" stroke="#ffc83a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      KING_SMOOK_POD
+    </div>
+    <div id="app"></div>
+  </main>
+</div>
+
+
+<style>
+.opt.right { border-color: #2ee66b; background: rgba(46,230,107,.10); }
+.opt.right .k { background: #2ee66b; color: #0b0907; border-color: #2ee66b; }
+.opt.wrong { border-color: #ff3b3b; background: rgba(255,59,59,.10); }
+.opt.wrong .k { background: #ff3b3b; color: #fff; border-color: #ff3b3b; }
+.opt[disabled] { cursor: default; }
+.explain { border-left: 3px solid var(--gold); padding: 10px 14px; background: #1c1710; border-radius: 0 12px 12px 0; display: flex; flex-direction: column; gap: 4px; }
+.explain b { font-family: var(--font-display); font-size: 14px; }
+.explain b.ok { color: #2ee66b; }
+.explain b.no { color: #ff6b6b; }
+.score { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1; color: var(--gold); }
+.score small { font-size: 24px; color: var(--gold-soft); }
+.tips { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.tips li::marker { color: var(--gold); font-weight: 700; }
+</style>
+
+<script>
+{
+var SHOP_BOT = "https://t.me/King_smook_pod_bot?start=6IDFVEVxbVW6Es2";
+var CHANNEL = "https://t.me/+GmRa9zpMNMk3NTQy";
+var MANAGER = "https://t.me/manager_king_smook_pod";
+var PROMO = "GARIK5";
+var DISCOUNT = "−5%";
+
+// r: номер правильної відповіді (з 0)
+var QUESTIONS = [
+  { q: "Ти щойно заправив новий картридж. Що далі?",
+    o: ["Одразу тягну, чого чекати", "Чекаю 10–15 хвилин, поки ватка просочиться", "Трушу його, як пляшку кетчупу"],
+    r: 1,
+    e: "Суха ватка підгорає з першої ж тяги, і картридж одразу дає горілим. 10–15 хвилин, і вата встигає просочитись." },
+  { q: "Коли доливати аромку?",
+    o: ["Коли вже тягне горілим", "Коли лишилось 20–30%, і не під саму кришку", "Тільки під кришку, щоб не було повітря"],
+    r: 1,
+    e: "Не тягни до дна: без рідини ватка сохне й горить. І лиши трохи повітря зверху, щоб картридж не протікав." },
+  { q: "Скільки чекати між тягами?",
+    o: ["Нащо чекати, 10 тяг підряд", "10–15 секунд", "Одна тяга на добу"],
+    r: 1,
+    e: "Ватці треба кілька секунд, щоб знову набрати аромки. Тягнеш ланцюжком, і вона пересихає та підгорає." },
+  { q: "Яка аромка дає спіралі жити довше?",
+    o: ["Найсолодша: торт, карамель, цукерки", "VG/PG 50/50 і не надто солодка", "Будь-яка, головне щоб м'ята"],
+    r: 1,
+    e: "Дуже солодкі аромки швидше залишають нагар на спіралі. 50/50 і помірна солодкість, і картридж служить довше." },
+  { q: "Под на зарядці, а надворі мороз. Як правильно?",
+    o: ["Заряджаю разом з картриджем, а под лишаю в машині на ніч", "На зарядку знімаю картридж, і не лишаю под на морозі", "Ставлю под на батарею, щоб зігрівся"],
+    r: 1,
+    e: "Нагрів батареї й холод погіршують просочення вати, тому картридж підгорає або тече." }
+];
+// варіанти перемішуються, щоб правильна не стояла завжди другою
+var ORDER = [[0, 1, 2], [1, 0, 2], [2, 0, 1], [0, 2, 1], [0, 1, 2]];
+
+var started = false;
+var app = document.getElementById("app");
+var answers = [];
+var step = 0;
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+function render(html) {
+  app.innerHTML = '<section class="panel screen">' + html + '</section>';
+  var first = app.querySelector("button, a");
+  if (first && step > 0) first.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function intro() {
+  step = 0; answers = [];
+  render(
+    '<h1>Чи <em>доживе</em> твій картридж до кінця тижня?</h1>' +
+    '<p>5 питань про те, як не спалити ватку. Після кожного одразу побачиш, як правильно. В кінці отримаєш промокод на знижку.</p>' +
+    '<div class="chips"><span class="chip"><b>5</b> питань</span><span class="chip"><b>1</b> хвилина</span><span class="chip"><b>' + DISCOUNT + '</b> в кінці</span></div>' +
+    '<button class="btn btn-gold" id="start" type="button">Почати</button>' +
+    '<p class="age">18+</p>'
+  );
+  document.getElementById("start").addEventListener("click", function () {
+    track(started ? "quiz-restart" : "quiz-start", started ? "Тест картридж: почав ще раз" : "Тест картридж: почав");
+    started = true;
+    step = 1; question();
+  });
+}
+
+function question() {
+  var i = step - 1;
+  var item = QUESTIONS[i];
+  var total = QUESTIONS.length;
+  var letters = ["А", "Б", "В"];
+  var html =
+    '<div class="progress"><div class="progress-top"><span>Питання <b>' + step + '</b> / ' + total + '</span></div>' +
+    '<div class="bar"><i style="width:' + Math.round((i / total) * 100) + '%"></i></div></div>' +
+    '<h2>' + esc(item.q) + '</h2><div class="opts">';
+  ORDER[i].forEach(function (k, pos) {
+    html += '<button class="opt" type="button" data-k="' + k + '"><span class="k">' + letters[pos] + '</span><span>' + esc(item.o[k]) + '</span></button>';
+  });
+  html += '</div><div id="after"></div>';
+  render(html);
+
+  app.querySelectorAll(".opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (answers[i] !== undefined) return;
+      var k = Number(b.getAttribute("data-k"));
+      var ok = k === item.r;
+      answers[i] = ok;
+      track("q" + (i + 1) + (ok ? "-ok" : "-no"), "Тест картридж: питання " + (i + 1));
+      app.querySelectorAll(".opt").forEach(function (x) {
+        x.disabled = true;
+        if (Number(x.getAttribute("data-k")) === item.r) x.classList.add("right");
+      });
+      if (!ok) b.classList.add("wrong");
+      app.querySelector(".bar i").style.width = Math.round(((i + 1) / total) * 100) + "%";
+      var last = step === total;
+      document.getElementById("after").innerHTML =
+        '<div class="explain"><b class="' + (ok ? 'ok">Правильно!' : 'no">Не зовсім') + '</b><p>' + esc(item.e) + '</p></div>' +
+        '<button class="btn btn-gold" id="next" type="button" style="margin-top:14px">' + (last ? 'Мій результат' : 'Далі') + '</button>';
+      var next = document.getElementById("next");
+      next.focus({ preventScroll: true });
+      next.addEventListener("click", function () {
+        if (last) { result(); } else { step++; question(); }
+      });
+    });
+  });
+}
+
+function result() {
+  step = QUESTIONS.length + 1;
+  var n = answers.filter(Boolean).length;
+  var verdict = n === 5 ? ["Ватка тобі вдячна", "Ти знаєш усе, щоб картридж жив довго. Толік би так не зміг."]
+    : n >= 3 ? ["Майже профі", "Ще пару звичок, і картридж перестане давати горілим на третій день."]
+    : ["Толік, це ти?", "Не страшно, головне тепер знаєш, як правильно. Збережи поради нижче."];
+  track("result-" + n, "Тест картридж: " + n + " з 5");
+  track("quiz-finish", "Тест картридж: дійшов до результату");
+  var html =
+    '<p class="result-tag">Твій результат</p>' +
+    '<div class="score">' + n + '<small> / 5</small></div>' +
+    '<h1 class="result-title"><em>' + esc(verdict[0]) + '</em></h1>' +
+    '<p>' + esc(verdict[1]) + '</p>' +
+    '<h2>5 правил, щоб картридж жив довше</h2>' +
+    '<ol class="tips">' +
+      '<li>Новий картридж: зачекай 10–15 хвилин перед першою тягою.</li>' +
+      '<li>Доливай, коли лишилось 20–30%, і не під саму кришку.</li>' +
+      '<li>Між тягами пауза 10–15 секунд.</li>' +
+      '<li>Аромка VG/PG 50/50 і не надто солодка.</li>' +
+      '<li>На зарядку знімай картридж, на морозі под не лишай.</li>' +
+    '</ol>' +
+    '<div class="promo">' +
+      '<p class="muted">Твій промокод за тест</p>' +
+      '<div class="big">' + DISCOUNT + '</div>' +
+      '<div class="code" id="code" role="button" tabindex="0" title="Натисни, щоб скопіювати">' + PROMO + '</div>' +
+      '<p class="copied" id="copied" aria-live="polite">Натисни на код, щоб скопіювати</p>' +
+      '<a class="btn btn-gold" id="tobot" href="' + SHOP_BOT + '" target="_blank" rel="noopener">Перейти в магазин</a>' +
+    '</div>' +
+    '<div class="row">' +
+      '<button class="btn btn-ghost" id="share" type="button">Скинути тест другу</button>' +
+      '<a class="btn btn-ghost" id="tochannel" href="' + CHANNEL + '" target="_blank" rel="noopener">Наш тг-канал: розіграші й новинки</a>' +
+      '<button class="btn btn-ghost" id="again" type="button">Пройти ще раз</button>' +
+    '</div>' +
+    '<p class="foot">Питання по картриджах: <a href="' + MANAGER + '" target="_blank" rel="noopener">@manager_king_smook_pod</a></p>';
+  render(html);
+
+  var msg = document.getElementById("copied");
+  var copiedOnce = false;
+  function copyCode(how) {
+    if (!copiedOnce) track("click-copy-promo", "Тест картридж: скопіював промокод");
+    copiedOnce = true;
+    function fallback() {
+      var el = document.getElementById("code");
+      var range = document.createRange(); range.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      msg.textContent = "Промокод виділено, натисни «Копіювати»";
+    }
+    try {
+      navigator.clipboard.writeText(PROMO).then(function () {
+        msg.textContent = "Скопійовано ✓ " + PROMO;
+      }, how === "bot" ? function () {} : fallback);
+    } catch (e) { if (how !== "bot") fallback(); }
+  }
+  var code = document.getElementById("code");
+  code.addEventListener("click", function () { copyCode("tap"); });
+  code.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyCode("tap"); } });
+  document.getElementById("tobot").addEventListener("click", function () {
+    copyCode("bot");
+    track("click-bot", "Тест картридж: перехід у бот");
+  });
+  document.getElementById("share").addEventListener("click", function () {
+    track("click-share", "Тест картридж: поділився");
+    var url = location.origin + location.pathname;
+    var text = "Пройди тест: чи доживе твій картридж до кінця тижня? У мене " + n + " з 5";
+    var btn = this;
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: url }).catch(function () {});
+    } else {
+      try {
+        navigator.clipboard.writeText(text + " " + url).then(function () { btn.textContent = "Посилання скопійовано ✓"; });
+      } catch (e) {}
+    }
+  });
+  document.getElementById("again").addEventListener("click", intro);
+  document.getElementById("tochannel").addEventListener("click", function () { track("click-channel", "Тест картридж: перехід у канал"); });
+  app.querySelector('.foot a').addEventListener("click", function () { track("click-manager", "Тест картридж: менеджер"); });
+}
+
+intro();
+}
+</script>
+</body>
+</html>
